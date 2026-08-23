@@ -254,100 +254,180 @@ document.addEventListener('DOMContentLoaded', () => {
    ABOUT PROFILE — INTERACTIVE IMAGE REVEAL
    ========================================================================== */
 
-const profileReveal = document.querySelector('.profile-hover-reveal');
-const profileGlow = document.querySelector('.profile-reveal-glow');
+const profileReveal =
+    document.querySelector('.profile-hover-reveal');
 
-let profileRevealX = 50;
-let profileRevealY = 50;
+const profileGlow =
+    document.querySelector('.profile-reveal-glow');
+
 
 if (aboutImgWrap && profileReveal) {
 
-  aboutImgWrap.addEventListener('mouseenter', () => {
+    /* --------------------------------------------------------------
+       Mouse enters profile image
+       -------------------------------------------------------------- */
 
-    if (
-      window.innerWidth <= 768 ||
-      window.matchMedia('(hover: none)').matches
-    ) {
-      return;
-    }
+    aboutImgWrap.addEventListener('mouseenter', () => {
 
-    aboutImgWrap.classList.add('is-revealing');
+        /* Disable effect on mobile / touch devices */
 
-    profileReveal.style.setProperty(
-      '--reveal-size',
-      '115px'
-    );
-
-    if (profileGlow) {
-      profileGlow.style.width = '230px';
-      profileGlow.style.height = '230px';
-    }
-
-  });
+        if (
+            window.innerWidth <= 768 ||
+            window.matchMedia('(hover: none)').matches
+        ) {
+            return;
+        }
 
 
-  aboutImgWrap.addEventListener('mousemove', (event) => {
+        /* Activate reveal */
 
-    if (
-      window.innerWidth <= 768 ||
-      window.matchMedia('(hover: none)').matches
-    ) {
-      return;
-    }
-
-    const rect = aboutImgWrap.getBoundingClientRect();
-
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-
-    const xPercent = (x / rect.width) * 100;
-    const yPercent = (y / rect.height) * 100;
-
-    profileRevealX = Math.max(
-      0,
-      Math.min(100, xPercent)
-    );
-
-    profileRevealY = Math.max(
-      0,
-      Math.min(100, yPercent)
-    );
-
-    profileReveal.style.setProperty(
-      '--mx',
-      `${profileRevealX}%`
-    );
-
-    profileReveal.style.setProperty(
-      '--my',
-      `${profileRevealY}%`
-    );
-
-    if (profileGlow) {
-      profileGlow.style.left = `${x}px`;
-      profileGlow.style.top = `${y}px`;
-    }
-
-  });
+        aboutImgWrap.classList.add(
+            'is-revealing'
+        );
 
 
-  aboutImgWrap.addEventListener('mouseleave', () => {
+        /* Reveal size */
 
-    aboutImgWrap.classList.remove('is-revealing');
+        profileReveal.style.setProperty(
+            '--reveal-size',
+            '115px'
+        );
 
-    profileReveal.style.setProperty(
-      '--reveal-size',
-      '0px'
-    );
 
-    if (profileGlow) {
-      profileGlow.style.width = '0px';
-      profileGlow.style.height = '0px';
-    }
+        /* Glow size */
 
-  });
+        if (profileGlow) {
+
+            profileGlow.style.width =
+                '230px';
+
+            profileGlow.style.height =
+                '230px';
+
+        }
+
+    });
+
+
+    /* --------------------------------------------------------------
+       Mouse moves over profile image
+       -------------------------------------------------------------- */
+
+    aboutImgWrap.addEventListener('mousemove', (event) => {
+
+        /* Disable effect on mobile / touch devices */
+
+        if (
+            window.innerWidth <= 768 ||
+            window.matchMedia('(hover: none)').matches
+        ) {
+            return;
+        }
+
+
+        /* Get image position and size */
+
+        const rect =
+            aboutImgWrap.getBoundingClientRect();
+
+
+        /* Mouse position inside image */
+
+        const x =
+            event.clientX - rect.left;
+
+        const y =
+            event.clientY - rect.top;
+
+
+        /* Convert mouse position to percentage */
+
+        const xPercent =
+            Math.max(
+                0,
+                Math.min(
+                    100,
+                    (x / rect.width) * 100
+                )
+            );
+
+
+        const yPercent =
+            Math.max(
+                0,
+                Math.min(
+                    100,
+                    (y / rect.height) * 100
+                )
+            );
+
+
+        /* Move reveal mask */
+
+        profileReveal.style.setProperty(
+            '--mx',
+            `${xPercent}%`
+        );
+
+        profileReveal.style.setProperty(
+            '--my',
+            `${yPercent}%`
+        );
+
+
+        /* Move soft glow with cursor */
+
+        if (profileGlow) {
+
+            profileGlow.style.left =
+                `${x}px`;
+
+            profileGlow.style.top =
+                `${y}px`;
+
+        }
+
+    });
+
+
+    /* --------------------------------------------------------------
+       Mouse leaves profile image
+       -------------------------------------------------------------- */
+
+    aboutImgWrap.addEventListener('mouseleave', () => {
+
+        /* Remove active state */
+
+        aboutImgWrap.classList.remove(
+            'is-revealing'
+        );
+
+
+        /* Hide reveal */
+
+        profileReveal.style.setProperty(
+            '--reveal-size',
+            '0px'
+        );
+
+
+        /* Hide glow */
+
+        if (profileGlow) {
+
+            profileGlow.style.width =
+                '0px';
+
+            profileGlow.style.height =
+                '0px';
+
+        }
+
+    });
 
 }
+
+
 
   let heroOrbs = [];
   const heroOrbCount = window.innerWidth <= 768 ? 8 : 12;
@@ -431,35 +511,69 @@ if (aboutImgWrap && profileReveal) {
     mouseX += (targetX - mouseX) * 0.06;
     mouseY += (targetY - mouseY) * 0.06;
 
+    /* About image parallax — desktop/tablet only */
     if (window.innerWidth > 768) {
-      // About Section profile image parallax
-      if (aboutImgWrap) {
-        const aboutX = mouseX * 7;
-        const aboutY = mouseY * 7;
-        aboutImgWrap.style.transform = `translate3d(${aboutX}px, ${aboutY}px, 0)`;
-      }
 
-      // Animate Floating Orbs Depth Layers (Background Parallax Only — Hero Character Image Remains Stationary)
-      const time = Date.now() * 0.001;
-      heroOrbs.forEach(orb => {
-        orb.phase += orb.speed;
-        const floatX = Math.cos(orb.phase + time) * orb.driftRadiusX;
-        const floatY = Math.sin(orb.phase * 0.85 + time) * orb.driftRadiusY;
-        const scale = 1 + Math.sin(orb.phase + time * 1.5) * 0.12;
+        if (aboutImgWrap) {
+            const aboutX = mouseX * 7;
+            const aboutY = mouseY * 7;
 
-        // Depth parallax displacement based on layer
-        const mouseParaX = mouseX * orb.parallaxFactor;
-        const mouseParaY = mouseY * orb.parallaxFactor;
+            aboutImgWrap.style.transform =
+                `translate3d(${aboutX}px, ${aboutY}px, 0)`;
+        }
 
-        const totalX = floatX + mouseParaX;
-        const totalY = floatY + mouseParaY;
+    } else {
 
-        orb.element.style.transform = `translate3d(${totalX.toFixed(1)}px, ${totalY.toFixed(1)}px, 0) scale(${scale.toFixed(2)})`;
-      });
+        /* Reset transform on mobile */
+        if (aboutImgWrap) {
+            aboutImgWrap.style.transform =
+                'translate3d(0, 0, 0)';
+        }
     }
 
+    /* Animate floating hero orbs */
+    const time = Date.now() * 0.001;
+
+    heroOrbs.forEach(orb => {
+
+        orb.phase += orb.speed;
+
+        const floatX =
+            Math.cos(orb.phase + time) *
+            orb.driftRadiusX;
+
+        const floatY =
+            Math.sin(orb.phase * 0.85 + time) *
+            orb.driftRadiusY;
+
+        const scale =
+            1 +
+            Math.sin(orb.phase + time * 1.5) *
+            0.12;
+
+        /* Mouse parallax */
+        const mouseParaX =
+            mouseX * orb.parallaxFactor;
+
+        const mouseParaY =
+            mouseY * orb.parallaxFactor;
+
+        const totalX =
+            floatX + mouseParaX;
+
+        const totalY =
+            floatY + mouseParaY;
+
+        orb.element.style.transform =
+            `translate3d(
+                ${totalX.toFixed(1)}px,
+                ${totalY.toFixed(1)}px,
+                0
+            ) scale(${scale.toFixed(2)})`;
+    });
+
     requestAnimationFrame(updateParallax);
-  }
+}
 
   // Target Hover Interaction ONLY for Hero Character Image
   const heroCharacterImg = document.getElementById('hero-character-img');
@@ -1165,6 +1279,39 @@ if (aboutImgWrap && profileReveal) {
 
     animateDarkCanvas();
   }
+
+  
+/* ==========================================================================
+   RESPONSIVE TRANSFORM RESET
+   ========================================================================== */
+
+window.addEventListener('resize', () => {
+
+    if (window.innerWidth <= 900) {
+
+        if (aboutImgWrap) {
+            aboutImgWrap.style.transform =
+                'translate3d(0, 0, 0)';
+        }
+
+        if (heroCharacterImg) {
+            heroCharacterImg.style.transform =
+                'none';
+        }
+
+        if (characterWrap) {
+            characterWrap.classList.remove('is-hovered');
+        }
+
+        if (smartphoneMockup) {
+            smartphoneMockup.style.transform =
+                'none';
+        }
+
+    }
+
+});
+
 
 });
 

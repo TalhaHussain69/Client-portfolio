@@ -6102,3 +6102,709 @@ html.dark-mode .stage-switcher-bar .switcher-btn.active {
   }
 
 }
+
+
+
+/* ==========================================================================
+   FINAL RESPONSIVE STABILIZATION PATCH
+   Fixes:
+   - Horizontal shifting
+   - Navbar overflow
+   - Tablet layout
+   - Mobile navbar
+   - 100vw viewport issues
+   - Project switcher overflow
+   - Skills cards
+   - About layout
+   - Hero layout
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. VIEWPORT / GLOBAL OVERFLOW FIX
+   ========================================================================== */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    position: relative;
+}
+
+img,
+svg,
+video {
+    max-width: 100%;
+}
+
+canvas {
+    max-width: 100%;
+}
+
+
+/* Fixed particle canvas should use the actual viewport without creating
+   horizontal layout width. */
+
+#particles-canvas {
+    width: 100% !important;
+    max-width: 100% !important;
+    left: 0;
+    right: 0;
+}
+
+
+/* Case study overlay */
+
+.case-study-overlay {
+    width: 100% !important;
+    max-width: 100% !important;
+    left: 0;
+    right: 0;
+}
+
+
+/* ==========================================================================
+   2. ALL MAIN CONTAINERS MUST STAY INSIDE VIEWPORT
+   ========================================================================== */
+
+.nav-container,
+.hero-container,
+.about-container,
+.skills-container,
+.projects-stage-container,
+.desk-connect-container {
+    width: 100%;
+    max-width: var(--max-width);
+    box-sizing: border-box;
+}
+
+.nav-container,
+.hero-container,
+.about-container,
+.skills-container,
+.projects-stage-container,
+.desk-connect-container {
+    min-width: 0;
+}
+
+
+/* Prevent grid/flex children from forcing parent wider */
+
+.hero-content,
+.hero-visual,
+.about-visual,
+.about-content,
+.skills-container,
+.skills-expertise-grid,
+.projects-stage-container,
+.stage-left-info,
+.stage-center-visual,
+.desk-stage-wrapper,
+.desk-side-info {
+    min-width: 0;
+}
+
+
+/* Text should wrap instead of increasing viewport */
+
+.heading-greeting,
+.heading-name,
+.hero-description,
+.about-description-lead,
+.about-description-body,
+.skills-subtitle,
+.card-skill-title,
+.card-skill-desc,
+.stage-title,
+.stage-desc,
+.projects-subtitle,
+.desk-title,
+.desk-subtitle {
+    overflow-wrap: break-word;
+}
+
+
+/* ==========================================================================
+   3. NAVBAR — DESKTOP COMPACT MODE
+   1100px and below
+   ========================================================================== */
+
+@media (max-width: 1100px) and (min-width: 901px) {
+
+    .nav-container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .nav-list {
+        gap: 1.25rem;
+        padding-left: 1.15rem;
+        padding-right: 1.15rem;
+    }
+
+    .nav-actions {
+        gap: 0.55rem;
+    }
+
+    .nav-minimal-cta {
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
+    }
+
+    .brand-name {
+        font-size: 1.15rem;
+    }
+}
+
+
+/* ==========================================================================
+   4. NAVBAR — TABLET / SMALL LAPTOP
+   900px and below
+   ========================================================================== */
+
+@media (max-width: 900px) {
+
+    .navbar-header {
+        height: var(--nav-height);
+    }
+
+    .nav-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    /* Hide desktop navigation */
+    .nav-menu {
+        display: none !important;
+    }
+
+    /* IMPORTANT:
+       Actual class in HTML is .nav-minimal-cta
+       NOT .nav-cta-btn
+    */
+
+    .nav-actions .nav-minimal-cta {
+        display: none !important;
+    }
+
+    .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin-left: auto;
+    }
+
+    .mobile-toggle {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+
+        flex: 0 0 42px;
+
+        width: 42px;
+        height: 42px;
+    }
+
+    .theme-toggle {
+        flex: 0 0 40px;
+    }
+
+    .brand-logo {
+        min-width: 0;
+    }
+
+    .brand-name {
+        font-size: 1.15rem;
+        white-space: nowrap;
+    }
+
+    .monogram-badge {
+        flex: 0 0 42px;
+    }
+
+    /* Mobile drawer should be available */
+    .mobile-drawer {
+        display: flex;
+    }
+}
+
+
+/* ==========================================================================
+   5. HERO — TABLET STABILIZATION
+   900px and below
+   ========================================================================== */
+
+@media (max-width: 900px) and (min-width: 769px) {
+
+    .hero-section {
+        height: auto;
+        min-height: 100vh;
+        max-height: none;
+        padding-top: var(--nav-height);
+        padding-bottom: 3rem;
+    }
+
+    .hero-container {
+        height: auto;
+        min-height: calc(100vh - var(--nav-height));
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+        gap: 1rem;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    .heading-name {
+        font-size: clamp(2.3rem, 5vw, 3.4rem);
+    }
+
+    .hero-description {
+        max-width: 520px;
+    }
+
+    .hero-visual {
+        min-width: 0;
+        overflow: visible;
+    }
+
+    .character-wrapper {
+        max-width: min(42vw, 360px);
+        width: 100%;
+    }
+
+    .hero-character-img {
+        width: 100%;
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    .hero-aura-ring {
+        max-width: 100%;
+    }
+}
+
+
+/* ==========================================================================
+   6. ABOUT — TABLET
+   ========================================================================== */
+
+@media (max-width: 900px) and (min-width: 769px) {
+
+    .about-section {
+        min-height: auto;
+        padding:
+            5rem
+            1.5rem
+            3rem;
+    }
+
+    .about-grid {
+        grid-template-columns:
+            minmax(0, 0.9fr)
+            minmax(0, 1.1fr);
+
+        gap: 1.5rem;
+    }
+
+    .about-visual,
+    .about-content {
+        min-width: 0;
+    }
+
+    .about-image-wrapper {
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto;
+    }
+
+    .about-profile-img {
+        max-width: 100%;
+    }
+
+    .info-cards-grid {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ==========================================================================
+   7. SKILLS — NEVER LET CARDS FORCE PAGE WIDTH
+   ========================================================================== */
+
+.skills-expertise-grid {
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+}
+
+.expertise-skill-card {
+    min-width: 0;
+    width: 100%;
+}
+
+@media (max-width: 900px) and (min-width: 769px) {
+
+    .skills-section {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    .skills-expertise-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 1rem;
+    }
+
+    .skills-learning-strip {
+        min-width: 0;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+}
+
+
+/* ==========================================================================
+   8. PROJECTS — TABLET STABILIZATION
+   ========================================================================== */
+
+@media (max-width: 900px) and (min-width: 769px) {
+
+    .projects-stage-section {
+        padding:
+            5rem
+            1.5rem
+            4rem;
+    }
+
+    .projects-stage-container {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .stage-presentation-wrapper {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+
+        gap: 2rem;
+    }
+
+    .stage-left-info {
+        min-width: 0;
+    }
+
+    .stage-title {
+        font-size: clamp(1.9rem, 4vw, 2.5rem);
+    }
+
+    .stage-desc {
+        max-width: 100%;
+    }
+
+    .floating-stage-wrap {
+        max-width: 320px;
+        width: 100%;
+    }
+
+    .stage-switcher-bar {
+        max-width: 100%;
+        width: 100%;
+        box-sizing: border-box;
+
+        justify-content: center;
+        flex-wrap: wrap;
+
+        gap: 1rem;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .switcher-btn {
+        min-width: 0;
+    }
+
+    .switcher-btn .btn-title {
+        white-space: nowrap;
+    }
+}
+
+
+/* ==========================================================================
+   9. PROJECT SWITCHER — PREVENT OVERFLOW
+   ========================================================================== */
+
+.stage-switcher-bar {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.switcher-btn {
+    min-width: 0;
+}
+
+.switcher-btn .btn-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* ==========================================================================
+   10. MOBILE — 768px AND BELOW
+   ========================================================================== */
+
+@media (max-width: 768px) {
+
+    /* Global page spacing */
+
+    .hero-container,
+    .about-container,
+    .skills-container,
+    .projects-stage-container,
+    .desk-connect-container {
+        max-width: 100%;
+        width: 100%;
+    }
+
+
+    /* Navbar */
+
+    .nav-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .brand-name {
+        font-size: 1rem;
+        max-width: 190px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .nav-actions {
+        gap: 0.45rem;
+    }
+
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .mobile-toggle {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+
+
+    /* Mobile drawer */
+
+    .mobile-drawer {
+        width: 100%;
+        max-width: 100%;
+        left: 0;
+        right: 0;
+        box-sizing: border-box;
+
+        padding:
+            1.5rem
+            1.25rem
+            2rem;
+    }
+
+
+    /* Hero */
+
+    .hero-container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .hero-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .hero-visual {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+
+    /* About */
+
+    .about-section {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .about-grid {
+        width: 100%;
+    }
+
+    .about-visual {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .about-image-wrapper {
+        max-width: min(88vw, 380px);
+        width: 100%;
+    }
+
+
+    /* Skills */
+
+    .skills-section {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .skills-expertise-grid {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    .expertise-skill-card {
+        width: 100%;
+    }
+
+
+    /* Skills strip */
+
+    .skills-learning-strip {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+
+    /* Projects */
+
+    .projects-stage-section {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .stage-presentation-wrapper {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .stage-left-info,
+    .stage-center-visual {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .stage-switcher-bar {
+        width: 100%;
+        max-width: min(90vw, 350px);
+        box-sizing: border-box;
+    }
+
+    .switcher-btn .btn-title {
+        white-space: normal;
+        text-align: center;
+        line-height: 1.2;
+    }
+
+
+    /* Case study */
+
+    .case-study-overlay {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .cs-container {
+        width: calc(100% - 1rem);
+        max-width: calc(100% - 1rem);
+        height: calc(100vh - 1rem);
+    }
+
+    .cs-header {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .cs-body {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+
+/* ==========================================================================
+   11. SMALL PHONES
+   ========================================================================== */
+
+@media (max-width: 480px) {
+
+    .nav-container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    .brand-name {
+        font-size: 0.92rem;
+        max-width: 150px;
+    }
+
+    .monogram-badge {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+
+    .theme-toggle {
+        width: 38px;
+        height: 38px;
+    }
+
+    .mobile-toggle {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+
+    .hero-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .about-section,
+    .skills-section,
+    .projects-stage-section {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .stage-switcher-bar {
+        max-width: 94vw;
+        padding:
+            0.7rem
+            0.65rem;
+    }
+
+    .switcher-btn {
+        padding:
+            0.45rem
+            0.25rem;
+    }
+
+    .switcher-btn .btn-num {
+        font-size: 1rem;
+    }
+
+    .switcher-btn .btn-title {
+        font-size: 0.75rem;
+    }
+}
