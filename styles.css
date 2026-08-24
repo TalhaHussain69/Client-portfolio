@@ -672,12 +672,6 @@ ul {
   box-shadow: 0 8px 20px rgba(220, 39, 67, 0.35);
 }
 
-.social-icon-btn[aria-label="WhatsApp"]:hover {
-  background: #25D366;
-  border-color: #25D366;
-  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
-}
-
 .social-icon-btn[aria-label="Email"]:hover {
   background: var(--primary-teal);
   border-color: var(--primary-teal);
@@ -3694,10 +3688,6 @@ ul {
   transform: translateY(-2px) rotate(-8deg);
 }
 
-.item-whatsapp .desk-info-link:hover .desk-icon-dot {
-  transform: translateY(-2px) rotate(12deg);
-}
-
 .item-linkedin .desk-info-link:hover .desk-icon-dot {
   transform: translateY(-2px) scale(1.1);
 }
@@ -4429,14 +4419,6 @@ ul {
   border-color: transparent;
   transform: translateY(-2px) scale(1.1);
   box-shadow: 0 4px 15px rgba(10, 102, 194, 0.4);
-}
-
-.social-whatsapp:hover {
-  background: #25D366;
-  color: #FFFFFF;
-  border-color: transparent;
-  transform: translateY(-2px) scale(1.1);
-  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
 }
 
 /* Thin Divider Line */
