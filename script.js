@@ -718,192 +718,22 @@ if (aboutImgWrap && profileReveal) {
      8. PROJECTS SECTION — EDITORIAL 3D SMARTPHONE & SWITCHER ENGINE
      ========================================================================== */
   
-  /**
-   * PROJECTS REGISTRY
-   */
-  const projectData = {
-    "01": {
+  /* ==========================================================================
+     8. PROJECTS REGISTRY & DYNAMIC RENDERING (SINGLE SOURCE OF TRUTH)
+     ========================================================================== */
+
+  const projectsData = [
+    {
       id: "01",
       number: "01",
-      title: "Mini Pharmacy App",
-      description: "Designed a clean and modern pharmacy mobile application in Figma.",
-      featurePoints: [
-        "Wireframes & User Flows",
-        "High-Fidelity UI",
-        "Interactive Prototype"
-      ],
-      tags: ["Figma", "UI Design", "Prototyping"],
-      image: "assets/clinic.png",
-      alt: "Mini Pharmacy App Mobile UI Preview"
-    },
-    "02": {
-      id: "02",
-      number: "02",
-      title: "Food Delivery App",
-      description: "Designed a modern and user-friendly food delivery mobile application focused on easy restaurant discovery, intuitive navigation and a smooth ordering experience.",
-      featurePoints: [
-        "Restaurant & Food Discovery",
-        "Easy Food Ordering",
-        "Smooth User Experience"
-      ],
-      tags: ["UI Design", "Mobile App", "Figma"],
-      image: "assets/food.png",
-      alt: "Food Delivery App Mobile UI Preview"
-    },
-    "03": {
-      id: "03",
-      number: "03",
-      title: "Food App (Desidine)",
-      description: "Designed a modern and user-friendly food ordering mobile application with a clean interface and a smooth browsing experience.",
-      featurePoints: [
-        "Modern Food Ordering UI",
-        "Intuitive Navigation",
-        "User-Friendly Shopping Experience"
-      ],
-      tags: ["UI Design", "Mobile App", "Figma"],
-      image: "assets/food_app.jpg",
-      alt: "Food App (Desidine) Mobile UI Preview"
-    },
-    "04": {
-      id: "04",
-      number: "04",
-      title: "Hospital Management System App",
-      description: "Designed a clean and organized hospital management application focused on simplifying healthcare workflows and providing an intuitive experience for patients and staff.",
-      featurePoints: [
-        "Healthcare Dashboard UI",
-        "Appointment Management",
-        "Patient & Medical Information"
-      ],
-      tags: ["UI Design", "Healthcare", "Figma"],
-      image: "assets/hospital_app.jpg",
-      alt: "Hospital Management System App Mobile UI Preview"
-    }
-  };
-
-  // DOM Elements for Editorial Stage
-  const stagePresentation = document.querySelector('.stage-presentation-wrapper');
-  const stageBgNum = document.getElementById('stage-bg-num');
-  const stageTitle = document.getElementById('stage-title');
-  const stageDesc = document.getElementById('stage-desc');
-  const stageDetails = document.getElementById('stage-details');
-  const stageTags = document.getElementById('stage-tags');
-  const stageActiveImg = document.getElementById('stage-active-img');
-  const switcherBtns = document.querySelectorAll('.switcher-btn');
-
-  let activeProjectId = "01";
-
-  function switchProject(targetId) {
-    if (targetId === activeProjectId || !projectData[targetId]) return;
-
-    const data = projectData[targetId];
-    activeProjectId = targetId;
-
-    // Update active button indicator
-    switcherBtns.forEach(btn => {
-      if (btn.getAttribute('data-project') === targetId) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    });
-
-    // Add smooth transition class to fade out current content
-    if (stagePresentation) {
-      stagePresentation.classList.add('stage-transitioning');
-    }
-
-    setTimeout(() => {
-      // Update Text Content & Image
-      if (stageBgNum) stageBgNum.textContent = data.number;
-      if (stageTitle) stageTitle.textContent = data.title;
-      if (stageDesc) stageDesc.textContent = data.description;
-
-      // Update Feature Points List
-      if (stageDetails) {
-        stageDetails.innerHTML = data.featurePoints.map(item => `
-          <li>
-            <span class="bullet-dot">•</span>
-            <span>${item}</span>
-          </li>
-        `).join('');
-      }
-
-      // Update Tags
-      if (stageTags) {
-        stageTags.innerHTML = data.tags.map(tag => `
-          <span class="tag-pill">${tag}</span>
-        `).join('');
-      }
-
-      // Update Central Smartphone Image
-      if (stageActiveImg) {
-        stageActiveImg.src = data.image;
-        stageActiveImg.alt = data.alt;
-      }
-
-      // Remove transition class to fade in
-      if (stagePresentation) {
-        stagePresentation.classList.remove('stage-transitioning');
-      }
-    }, 200);
-  }
-
-  // Attach Switcher Event Listeners
-  switcherBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute('data-project');
-      switchProject(targetId);
-    });
-  });
-
-  // Interactive Subtle Mouse Parallax Tilt for 3D Smartphone Mockup
-  const parallaxWrap = document.getElementById('stage-parallax-wrap');
-  const smartphoneMockup = document.getElementById('smartphone-mockup');
-
-  if (parallaxWrap && smartphoneMockup) {
-    const softAura = parallaxWrap.querySelector('.stage-soft-aura');
-
-    parallaxWrap.addEventListener('mousemove', (e) => {
-      if (window.innerWidth <= 768) return; // Desktop only
-
-      const rect = parallaxWrap.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      // Subtle rotation displacement (-8 to +8 deg)
-      const rotateY = ((x - centerX) / centerX) * 8;
-      const rotateX = ((y - centerY) / centerY) * -8;
-      const moveX = ((x - centerX) / centerX) * 6;
-      const moveY = ((y - centerY) / centerY) * 6;
-
-      smartphoneMockup.style.transform = `perspective(1000px) rotateY(${rotateY}deg) rotateX(${rotateX}deg) translate3d(${moveX}px, ${moveY}px, 0)`;
-
-      if (softAura) {
-        softAura.style.transform = `translate3d(${moveX * 0.5}px, ${moveY * 0.5}px, 0)`;
-      }
-    });
-
-    parallaxWrap.addEventListener('mouseleave', () => {
-      if (window.innerWidth <= 768) return;
-      smartphoneMockup.style.transform = 'perspective(1000px) rotateY(-6deg) rotateX(3deg) translate3d(0, 0, 0)';
-      if (softAura) softAura.style.transform = 'translate3d(0, 0, 0)';
-    });
-  }
-
-
-
-  /* ==========================================================================
-     9. FULL-SCREEN CASE STUDY OVERLAY & SCROLL PROGRESS ENGINE
-     ========================================================================== */
-  
-  const caseStudyData = {
-    "01": {
-      numberTag: "01 / CASE STUDY",
+      featured: true,
       title: "Mini Pharmacy App",
       category: "Mobile App Design",
-      heroImg: "assets/clinic.png",
+      shortDescription: "Designed a clean and modern pharmacy mobile application with intuitive prescription workflows and interactive Figma prototypes.",
+      image: "assets/clinic.png",
+      alt: "Mini Pharmacy App UI Preview",
+      tags: ["Figma", "UI Design", "Prototyping"],
+      numberTag: "01 / CASE STUDY",
       overview: "Designed a clean and modern pharmacy mobile application in Figma. Created wireframes, high-fidelity screens, and interactive prototypes. Used Auto Layout, reusable components, and consistent design patterns.",
       role: "UI/UX Designer",
       tools: "Figma",
@@ -919,11 +749,17 @@ if (aboutImgWrap && profileReveal) {
       story3Desc: "Connecting interactive flows, micro-interactions, and smart animation transitions.",
       story3Img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80"
     },
-    "02": {
-      numberTag: "02 / CASE STUDY",
+    {
+      id: "02",
+      number: "02",
+      featured: true,
       title: "Food Delivery App",
       category: "Mobile App Design",
-      heroImg: "assets/food.png",
+      shortDescription: "A modern and user-friendly food delivery mobile application focused on easy restaurant discovery, intuitive navigation and a smooth ordering experience.",
+      image: "assets/food.png",
+      alt: "Food Delivery App UI Preview",
+      tags: ["UI Design", "Mobile App", "Figma"],
+      numberTag: "02 / CASE STUDY",
       overview: "Designed a modern and user-friendly food delivery mobile application focused on easy restaurant discovery, intuitive navigation and a smooth ordering experience.",
       role: "UI/UX Designer",
       tools: "Figma",
@@ -939,11 +775,17 @@ if (aboutImgWrap && profileReveal) {
       story3Desc: "Prototyping fluid cart additions, real-time delivery tracking screens, and smooth transitions.",
       story3Img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1000&q=80"
     },
-    "03": {
-      numberTag: "03 / CASE STUDY",
+    {
+      id: "03",
+      number: "03",
+      featured: false,
       title: "Food App (Desidine)",
       category: "Mobile App Design",
-      heroImg: "assets/food_app.jpg",
+      shortDescription: "A modern and user-friendly food ordering mobile application with a clean interface and a smooth browsing experience.",
+      image: "assets/food_app.jpg",
+      alt: "Food App (Desidine) UI Preview",
+      tags: ["UI Design", "Mobile App", "Figma"],
+      numberTag: "03 / CASE STUDY",
       overview: "Designed a modern and user-friendly food ordering mobile application with a clean interface and a smooth browsing experience. Created seamless restaurant search, intuitive meal selection, and streamlined ordering flows in Figma.",
       role: "UI/UX Designer",
       tools: "Figma",
@@ -954,16 +796,22 @@ if (aboutImgWrap && profileReveal) {
       story1Img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=80",
       story2Title: "02 — High-Fidelity UI",
       story2Desc: "Designing appetizing food display cards, category filters, and an accessible dark-themed interface.",
-      story2Img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80",
+      story2Img: "assets/Desidine2.jpeg",
       story3Title: "03 — Interactive Prototype",
       story3Desc: "Building fluid micro-interactions for item additions, cart previews, and real-time order tracking.",
       story3Img: "https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=1000&q=80"
     },
-    "04": {
-      numberTag: "04 / CASE STUDY",
+    {
+      id: "04",
+      number: "04",
+      featured: false,
       title: "Hospital Management System App",
       category: "Healthcare App Design",
-      heroImg: "assets/hospital_app.jpg",
+      shortDescription: "Designed a clean and organized hospital management application focused on simplifying healthcare workflows, appointment scheduling, and patient records.",
+      image: "assets/hospital_app.jpg",
+      alt: "Hospital Management System App UI Preview",
+      tags: ["UI Design", "Healthcare", "Figma"],
+      numberTag: "04 / CASE STUDY",
       overview: "Designed a clean and organized hospital management application focused on simplifying healthcare workflows and providing an intuitive experience for patients and staff. Included appointment scheduling, patient records, and real-time medical dashboards.",
       role: "UI/UX Designer",
       tools: "Figma",
@@ -979,18 +827,260 @@ if (aboutImgWrap && profileReveal) {
       story3Desc: "Prototyping seamless doctor booking flows, telemedicine consultations, and prescription management.",
       story3Img: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1000&q=80"
     }
-  };
+  ];
 
-  // Overlay Elements
+  /**
+   * Render Featured Projects (Two Laptop Showcase: Left + Right)
+   */
+  function renderFeaturedProjects() {
+    const container = document.getElementById('featured-projects-container');
+    if (!container) return;
+
+    let featuredList = projectsData.filter(p => p.featured);
+    if (featuredList.length === 0) featuredList = projectsData.slice(0, 2);
+    else if (featuredList.length > 2) featuredList = featuredList.slice(0, 2);
+
+    container.innerHTML = featuredList.map((project, idx) => {
+      const numStr = String(idx + 1).padStart(2, '0');
+
+      return `
+        <article class="laptop-project-card" data-project="${project.id}">
+          <!-- Laptop Mockup Display -->
+          <div class="laptop-mockup" data-project="${project.id}" tabindex="0" role="button" aria-label="Explore ${project.title} Case Study">
+            <div class="laptop-screen-frame">
+              <div class="laptop-camera-dot"></div>
+              <div class="laptop-screen-display">
+                <img 
+                  src="${project.image}" 
+                  alt="${project.alt || project.title}" 
+                  class="laptop-screen-img"
+                  loading="lazy"
+                >
+                <div class="laptop-screen-overlay">
+                  <span class="laptop-overlay-badge">
+                    <span>Explore Case Study</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-base">
+              <div class="laptop-base-notch"></div>
+            </div>
+          </div>
+
+          <!-- Project Meta & Information Below Laptop -->
+          <div class="laptop-project-info">
+            <div class="laptop-meta-row">
+              <span class="laptop-proj-num">${numStr}</span>
+              <span class="laptop-meta-divider">/</span>
+              <span class="laptop-proj-category">${project.category || 'MOBILE APP DESIGN'}</span>
+            </div>
+
+            <h3 class="laptop-proj-title">${project.title}</h3>
+
+            <p class="laptop-proj-desc">
+              ${project.shortDescription || project.overview || ''}
+            </p>
+
+            <div class="laptop-proj-action">
+              <button type="button" class="btn-explore-project" data-project="${project.id}" aria-label="Explore ${project.title}">
+                <span>EXPLORE PROJECT</span>
+                <span class="btn-proj-arrow">↗</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    attachProjectTriggers();
+  }
+
+  /**
+   * Render All Projects Grid (Archive Workspace)
+   */
+  function renderAllProjectsGrid() {
+    const grid = document.getElementById('all-projects-grid');
+    if (!grid) return;
+
+    grid.innerHTML = projectsData.map((project, idx) => {
+      const numStr = String(idx + 1).padStart(2, '0');
+      const tagsHtml = (project.tags || []).map(tag => `<span class="archive-tag">${tag}</span>`).join('');
+
+      return `
+        <article class="archive-project-card" data-project="${project.id}">
+          <div class="archive-card-meta">
+            <span class="archive-card-num">${numStr}</span>
+            <span class="archive-card-category">${project.category || 'UI/UX'}</span>
+          </div>
+
+          <div class="archive-image-wrapper" data-project="${project.id}" tabindex="0" role="button" aria-label="Explore ${project.title}">
+            <img 
+              src="${project.image}" 
+              alt="${project.alt || project.title}" 
+              class="archive-project-img"
+              loading="lazy"
+            >
+            <div class="archive-image-overlay">
+              <span class="archive-overlay-badge">
+                <span>Case Study</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </span>
+            </div>
+          </div>
+
+          <div class="archive-card-content">
+            <h3 class="archive-card-title">${project.title}</h3>
+            <p class="archive-card-desc">${project.shortDescription || project.overview || ''}</p>
+            
+            <div class="archive-card-tags">
+              ${tagsHtml}
+            </div>
+
+            <div class="archive-card-footer">
+              <button type="button" class="btn-archive-explore" data-project="${project.id}" aria-label="Explore ${project.title}">
+                <span>EXPLORE PROJECT</span>
+                <span class="btn-arch-arrow">↗</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    attachProjectTriggers();
+  }
+
+  /**
+   * Attach Click/Keyboard Triggers to All "Explore Project" Buttons & Laptop Mockups
+   */
+  function attachProjectTriggers() {
+    const exploreButtons = document.querySelectorAll('.btn-explore-project, .btn-archive-explore');
+    const laptopMockups = document.querySelectorAll('.laptop-mockup');
+    const archiveImageWrappers = document.querySelectorAll('.archive-image-wrapper');
+
+    exploreButtons.forEach(btn => {
+      if (btn.dataset.listenerAttached) return;
+      btn.dataset.listenerAttached = "true";
+
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const projId = btn.getAttribute('data-project') || "01";
+        openCaseStudy(projId);
+      });
+    });
+
+    laptopMockups.forEach(mockup => {
+      if (mockup.dataset.listenerAttached) return;
+      mockup.dataset.listenerAttached = "true";
+
+      mockup.addEventListener('click', (e) => {
+        e.preventDefault();
+        const projId = mockup.getAttribute('data-project') || "01";
+        openCaseStudy(projId);
+      });
+
+      mockup.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const projId = mockup.getAttribute('data-project') || "01";
+          openCaseStudy(projId);
+        }
+      });
+    });
+
+    archiveImageWrappers.forEach(wrap => {
+      if (wrap.dataset.listenerAttached) return;
+      wrap.dataset.listenerAttached = "true";
+
+      wrap.addEventListener('click', (e) => {
+        e.preventDefault();
+        const projId = wrap.getAttribute('data-project') || "01";
+        openCaseStudy(projId);
+      });
+
+      wrap.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const projId = wrap.getAttribute('data-project') || "01";
+          openCaseStudy(projId);
+        }
+      });
+    });
+  }
+
+  // Initial Render
+  renderFeaturedProjects();
+  renderAllProjectsGrid();
+
+
+  /* ==========================================================================
+     9. DEDICATED ALL PROJECTS OVERLAY STATE ENGINE
+     ========================================================================== */
+
+  const allProjectsOverlay = document.getElementById('all-projects-overlay');
+  const allProjectsBackdrop = document.getElementById('all-projects-backdrop');
+  const allProjectsCloseBtn = document.getElementById('all-projects-close-btn');
+  const allProjectsBottomCloseBtn = document.getElementById('all-projects-bottom-close-btn');
+  const allProjectsBody = document.getElementById('all-projects-body');
+  const btnExploreAll = document.getElementById('btn-explore-all-projects');
+
+  let savedPortfolioScrollY = 0;
+
+  function openAllProjects() {
+    if (!allProjectsOverlay) return;
+
+    // Save main portfolio scroll position
+    savedPortfolioScrollY = window.pageYOffset || document.documentElement.scrollTop;
+
+    allProjectsOverlay.classList.add('active');
+    allProjectsOverlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    if (allProjectsBody) allProjectsBody.scrollTop = 0;
+
+    if (window.history && window.history.pushState) {
+      history.pushState({ allProjectsOpen: true }, '', '#all-projects');
+    }
+  }
+
+  function closeAllProjects() {
+    if (!allProjectsOverlay || !allProjectsOverlay.classList.contains('active')) return;
+
+    allProjectsOverlay.classList.remove('active');
+    allProjectsOverlay.setAttribute('aria-hidden', 'true');
+
+    // Only restore body scrolling if case study overlay is not active
+    const csOverlay = document.getElementById('case-study-overlay');
+    if (!csOverlay || !csOverlay.classList.contains('active')) {
+      document.body.style.overflow = '';
+      window.scrollTo(0, savedPortfolioScrollY);
+
+      if (window.location.hash.includes('all-projects')) {
+        history.pushState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+  }
+
+  if (btnExploreAll) btnExploreAll.addEventListener('click', openAllProjects);
+  if (allProjectsCloseBtn) allProjectsCloseBtn.addEventListener('click', closeAllProjects);
+  if (allProjectsBottomCloseBtn) allProjectsBottomCloseBtn.addEventListener('click', closeAllProjects);
+  if (allProjectsBackdrop) allProjectsBackdrop.addEventListener('click', closeAllProjects);
+
+
+  /* ==========================================================================
+     10. FULL-SCREEN CASE STUDY OVERLAY & SCROLL PROGRESS ENGINE
+     ========================================================================== */
+
   const caseStudyOverlay = document.getElementById('case-study-overlay');
   const csBackdrop = document.getElementById('cs-backdrop');
   const csCloseBtn = document.getElementById('cs-close-btn');
   const csBottomCloseBtn = document.getElementById('cs-bottom-close-btn');
   const csBody = document.getElementById('cs-body');
   const csProgressLine = document.getElementById('cs-progress-line');
-  const stageExploreBtn = document.getElementById('stage-explore-btn');
 
-  // Content Elements inside Overlay
+  // Content Elements inside Case Study Overlay
   const csNumberTag = document.getElementById('cs-number-tag');
   const csTitle = document.getElementById('cs-title');
   const csCategory = document.getElementById('cs-category');
@@ -1013,39 +1103,39 @@ if (aboutImgWrap && profileReveal) {
   const csStory3Desc = document.getElementById('cs-story-3-desc');
   const csStory3Img = document.getElementById('cs-story-3-img');
 
-  let savedScrollY = 0;
+  let savedCaseStudyScrollY = 0;
 
   function openCaseStudy(projectId) {
-    const data = caseStudyData[projectId] || caseStudyData["01"];
+    const data = projectsData.find(p => p.id === projectId) || projectsData[0];
 
     // Populate Overlay Fields
-    if (csNumberTag) csNumberTag.textContent = data.numberTag;
+    if (csNumberTag) csNumberTag.textContent = data.numberTag || `${data.number} / CASE STUDY`;
     if (csTitle) csTitle.textContent = data.title;
     if (csCategory) csCategory.textContent = data.category;
     if (csHeroImg) {
-      csHeroImg.src = data.heroImg;
+      csHeroImg.src = data.image;
       csHeroImg.alt = `${data.title} Mockup`;
     }
-    if (csOverviewText) csOverviewText.textContent = data.overview;
-    if (csMetaRole) csMetaRole.textContent = data.role;
-    if (csMetaTools) csMetaTools.textContent = data.tools;
-    if (csMetaType) csMetaType.textContent = data.type;
-    if (csMetaFocus) csMetaFocus.textContent = data.focus;
+    if (csOverviewText) csOverviewText.textContent = data.overview || data.shortDescription;
+    if (csMetaRole) csMetaRole.textContent = data.role || "UI/UX Designer";
+    if (csMetaTools) csMetaTools.textContent = data.tools || (data.tags ? data.tags.join(', ') : "Figma");
+    if (csMetaType) csMetaType.textContent = data.type || data.category;
+    if (csMetaFocus) csMetaFocus.textContent = data.focus || "User-friendly interface and intuitive experience";
 
-    if (csStory1Title) csStory1Title.textContent = data.story1Title;
-    if (csStory1Desc) csStory1Desc.textContent = data.story1Desc;
-    if (csStory1Img) csStory1Img.src = data.story1Img;
+    if (csStory1Title) csStory1Title.textContent = data.story1Title || "01 — Research & Wireframes";
+    if (csStory1Desc) csStory1Desc.textContent = data.story1Desc || "";
+    if (csStory1Img) csStory1Img.src = data.story1Img || data.image;
 
-    if (csStory2Title) csStory2Title.textContent = data.story2Title;
-    if (csStory2Desc) csStory2Desc.textContent = data.story2Desc;
-    if (csStory2Img) csStory2Img.src = data.story2Img;
+    if (csStory2Title) csStory2Title.textContent = data.story2Title || "02 — High-Fidelity UI";
+    if (csStory2Desc) csStory2Desc.textContent = data.story2Desc || "";
+    if (csStory2Img) csStory2Img.src = data.story2Img || data.image;
 
-    if (csStory3Title) csStory3Title.textContent = data.story3Title;
-    if (csStory3Desc) csStory3Desc.textContent = data.story3Desc;
-    if (csStory3Img) csStory3Img.src = data.story3Img;
+    if (csStory3Title) csStory3Title.textContent = data.story3Title || "03 — Interactive Prototype";
+    if (csStory3Desc) csStory3Desc.textContent = data.story3Desc || "";
+    if (csStory3Img) csStory3Img.src = data.story3Img || data.image;
 
     // Save scroll position
-    savedScrollY = window.pageYOffset;
+    savedCaseStudyScrollY = window.pageYOffset || document.documentElement.scrollTop;
 
     // Show Overlay
     if (caseStudyOverlay) {
@@ -1054,54 +1144,57 @@ if (aboutImgWrap && profileReveal) {
       document.body.style.overflow = 'hidden';
     }
 
-    // Reset overlay internal scroll
     if (csBody) csBody.scrollTop = 0;
     if (csProgressLine) csProgressLine.style.height = '0%';
 
-    // Push client-side history state cleanly
     if (window.history && window.history.pushState) {
       history.pushState({ caseStudyOpen: true, projectId: projectId }, '', `#case-study-${projectId}`);
     }
   }
 
   function closeCaseStudy() {
-    if (caseStudyOverlay && caseStudyOverlay.classList.contains('active')) {
-      caseStudyOverlay.classList.remove('active');
-      caseStudyOverlay.setAttribute('aria-hidden', 'true');
+    if (!caseStudyOverlay || !caseStudyOverlay.classList.contains('active')) return;
+
+    caseStudyOverlay.classList.remove('active');
+    caseStudyOverlay.setAttribute('aria-hidden', 'true');
+
+    // If all projects overlay is active, keep body scroll locked and stay inside all projects overlay
+    if (allProjectsOverlay && allProjectsOverlay.classList.contains('active')) {
+      document.body.style.overflow = 'hidden';
+      if (window.location.hash.includes('case-study')) {
+        history.pushState({ allProjectsOpen: true }, '', '#all-projects');
+      }
+    } else {
       document.body.style.overflow = '';
-
-      // Restore scroll position
-      window.scrollTo(0, savedScrollY);
-
-      // Clean hash if present
+      window.scrollTo(0, savedCaseStudyScrollY);
       if (window.location.hash.includes('case-study')) {
         history.pushState(null, '', window.location.pathname + window.location.search);
       }
     }
   }
 
-  // Explore Case Study Link Trigger
-  if (stageExploreBtn) {
-    stageExploreBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      openCaseStudy(activeProjectId);
-    });
-  }
-
-  // Close Event Handlers
+  // Case Study Close Event Handlers
   if (csCloseBtn) csCloseBtn.addEventListener('click', closeCaseStudy);
   if (csBottomCloseBtn) csBottomCloseBtn.addEventListener('click', closeCaseStudy);
   if (csBackdrop) csBackdrop.addEventListener('click', closeCaseStudy);
 
-  // Keyboard Escape key handler
+  // Keyboard Escape Handler for Both Overlays
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeCaseStudy();
+    if (e.key === 'Escape') {
+      if (caseStudyOverlay && caseStudyOverlay.classList.contains('active')) {
+        closeCaseStudy();
+      } else if (allProjectsOverlay && allProjectsOverlay.classList.contains('active')) {
+        closeAllProjects();
+      }
+    }
   });
 
   // Browser History Back Button handler
   window.addEventListener('popstate', () => {
-    if (!window.location.hash.includes('case-study')) {
+    if (!window.location.hash.includes('case-study') && caseStudyOverlay && caseStudyOverlay.classList.contains('active')) {
       closeCaseStudy();
+    } else if (!window.location.hash.includes('all-projects') && allProjectsOverlay && allProjectsOverlay.classList.contains('active')) {
+      closeAllProjects();
     }
   });
 
@@ -1281,37 +1374,28 @@ if (aboutImgWrap && profileReveal) {
   }
 
   
-/* ==========================================================================
-   RESPONSIVE TRANSFORM RESET
-   ========================================================================== */
+  /* ==========================================================================
+     12. RESPONSIVE TRANSFORM RESET
+     ========================================================================== */
 
-window.addEventListener('resize', () => {
-
+  window.addEventListener('resize', () => {
     if (window.innerWidth <= 900) {
+      const aboutImg = document.querySelector('.about-visual-canvas-card');
+      if (aboutImg) {
+        aboutImg.style.transform = 'translate3d(0, 0, 0)';
+      }
 
-        if (aboutImgWrap) {
-            aboutImgWrap.style.transform =
-                'translate3d(0, 0, 0)';
-        }
+      const heroCharImg = document.getElementById('hero-character-img');
+      if (heroCharImg) {
+        heroCharImg.style.transform = 'none';
+      }
 
-        if (heroCharacterImg) {
-            heroCharacterImg.style.transform =
-                'none';
-        }
-
-        if (characterWrap) {
-            characterWrap.classList.remove('is-hovered');
-        }
-
-        if (smartphoneMockup) {
-            smartphoneMockup.style.transform =
-                'none';
-        }
-
+      const charWrap = document.querySelector('.hero-character-wrap');
+      if (charWrap) {
+        charWrap.classList.remove('is-hovered');
+      }
     }
-
-});
-
+  });
 
 });
 

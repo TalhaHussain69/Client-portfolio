@@ -674,39 +674,19 @@
   </section>
 
   <!-- ==========================================================================
-       PROJECTS SECTION — EDITORIAL 3D SMARTPHONE SHOWCASE
+       PROJECTS SECTION — TWO LAPTOP PROJECT SHOWCASE + EXPLORE ALL PROJECTS
        ========================================================================== -->
   <section class="projects-stage-section" id="projects">
-    <!-- Background Ambient Details -->
+    <!-- Ambient Background Details -->
     <div class="ambient-blob projects-blob-1"></div>
     <div class="ambient-blob projects-blob-2"></div>
     <div class="dotted-pattern pattern-top-right-projects"></div>
     <div class="dotted-pattern pattern-bottom-left-projects"></div>
 
-    <!-- Floating Background Particles & Subtle Curved Lines -->
-    <div class="projects-decorations">
-      <div class="projects-sparkle spark-p1">✦</div>
-      <div class="projects-sparkle spark-p2">✦</div>
-      <div class="projects-sparkle spark-p3">✦</div>
-      <div class="projects-sparkle spark-p4">✦</div>
-      <div class="projects-sphere sphere-p1"></div>
-      <div class="projects-sphere sphere-p2"></div>
-      <svg class="curved-bg-line" viewBox="0 0 1000 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0 100 Q 250 20, 500 100 T 1000 100" stroke="url(#proj-line-grad)" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.35"/>
-        <defs>
-          <linearGradient id="proj-line-grad" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#0F9DA8" stop-opacity="0.1"/>
-            <stop offset="0.5" stop-color="#0F9DA8" stop-opacity="0.6"/>
-            <stop offset="1" stop-color="#087F89" stop-opacity="0.1"/>
-          </linearGradient>
-        </defs>
-      </svg>
-    </div>
-
-    <div class="projects-stage-container">
+    <div class="projects-showcase-container">
       
-      <!-- EDITORIAL SECTION HEADER -->
-      <div class="projects-header reveal-fade-up">
+      <!-- SECTION HEADER -->
+      <div class="projects-header">
         <div class="projects-eyebrow">
           <span class="eyebrow-sparkle">✦</span>
           <span>SELECTED WORK</span>
@@ -714,165 +694,173 @@
         </div>
         
         <h2 class="projects-heading">
-          <span class="heading-dark">Projects</span>
+          <span class="heading-dark">My Projects</span>
           <span class="heading-sparkle">✦</span>
         </h2>
         
         <p class="projects-subtitle">
-          Thoughtful digital experiences designed with clarity, usability and purpose.
+          A few interfaces I've designed with purpose, clarity and creativity.
         </p>
       </div>
 
-      <!-- MAIN EDITORIAL 2-COLUMN PROJECT SHOWCASE -->
-      <div class="stage-presentation-wrapper reveal-fade-up" style="--delay: 0.2s;">
+      <!-- TWO LAPTOP SHOWCASE GRID (LEFT + RIGHT) -->
+      <div class="featured-laptops-grid" id="featured-projects-container">
         
-        <!-- LEFT COLUMN: PROJECT INFORMATION -->
-        <div class="stage-left-info">
-          <div class="stage-bg-number" id="stage-bg-num">01</div>
-          
-          <h3 class="stage-title" id="stage-title">
-            Mini Pharmacy App
-          </h3>
-
-          <p class="stage-desc" id="stage-desc">
-            Designed a clean and modern pharmacy mobile application in Figma.
-          </p>
-
-          <!-- Minimal Feature Points -->
-          <div class="stage-features-wrapper">
-            <h4 class="features-label">Key Highlights</h4>
-            <ul class="stage-details-list" id="stage-details">
-              <li>
-                <span class="bullet-dot">•</span>
-                <span>Wireframes & User Flows</span>
-              </li>
-              <li>
-                <span class="bullet-dot">•</span>
-                <span>High-Fidelity UI</span>
-              </li>
-              <li>
-                <span class="bullet-dot">•</span>
-                <span>Interactive Prototype</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Small Technology Tags -->
-          <div class="stage-tags-wrap" id="stage-tags">
-            <span class="tag-pill">Figma</span>
-            <span class="tag-pill">UI Design</span>
-            <span class="tag-pill">Prototyping</span>
-          </div>
-
-          <!-- Text-Style Explore Case Study Button -->
-          <div class="stage-action-wrap">
-            <button class="stage-explore-link" id="stage-explore-btn" aria-label="Explore Case Study">
-              <span class="link-text">Explore Case Study</span>
-              <span class="link-arrow">→</span>
-              <span class="link-line"></span>
-            </button>
-          </div>
-        </div>
-
-        <!-- RIGHT COLUMN: PREMIUM 3D SMARTPHONE MOCKUP -->
-        <div class="stage-center-visual">
-          <div class="floating-stage-wrap" id="stage-parallax-wrap">
-            
-            <!-- Ambient Teal Glow & Orbital Rings -->
-            <div class="stage-soft-aura"></div>
-            <div class="stage-orbit-outer"></div>
-            <div class="stage-orbit-inner"></div>
-
-            <!-- Floating Sparkles around Smartphone -->
-            <div class="stage-visual-sparks">
-              <span class="v-spark spark-1">✦</span>
-              <span class="v-spark spark-2">✦</span>
-              <span class="v-spark spark-3">✦</span>
-            </div>
-
-            <!-- REALISTIC 3D SMARTPHONE CONTAINER -->
-            <div class="smartphone-3d-mockup" id="smartphone-mockup">
-              
-              <!-- Outer Phone Shell with Bezels & Frame -->
-              <div class="phone-shell">
-                
-                <!-- Phone Top Speaker & Camera Dynamic Island/Notch -->
-                <div class="phone-speaker-bar"></div>
-                <div class="phone-camera-notch">
-                  <span class="camera-lens"></span>
-                  <span class="sensor-dot"></span>
+        <!-- PROJECT 01 (LEFT) -->
+        <article class="laptop-project-card" data-project="01">
+          <!-- Laptop Mockup Display -->
+          <div class="laptop-mockup" data-project="01" tabindex="0" role="button" aria-label="Explore Mini Pharmacy App Case Study">
+            <div class="laptop-screen-frame">
+              <div class="laptop-camera-dot"></div>
+              <div class="laptop-screen-display">
+                <img 
+                  src="assets/clinic.png" 
+                  alt="Mini Pharmacy App UI Preview" 
+                  class="laptop-screen-img"
+                  loading="lazy"
+                >
+                <div class="laptop-screen-overlay">
+                  <span class="laptop-overlay-badge">
+                    <span>Explore Case Study</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </span>
                 </div>
-
-                <!-- Glass Screen Reflection Glare Layer -->
-                <div class="phone-glass-glare"></div>
-
-                <!-- Phone Display Screen -->
-                <div class="phone-screen-container">
-                  <img 
-                    src="assets/clinic.png" 
-                    alt="Mini Pharmacy App Mobile UI Preview" 
-                    class="phone-screen-img"
-                    id="stage-active-img"
-                    loading="eager"
-                  >
-                </div>
-
-                <!-- Bottom Home Indicator Bar -->
-                <div class="phone-home-bar"></div>
               </div>
+            </div>
+            <div class="laptop-base">
+              <div class="laptop-base-notch"></div>
+            </div>
+          </div>
 
-              <!-- Soft 3D Elevation Drop Shadow -->
-              <div class="phone-3d-shadow"></div>
+          <!-- Project Meta & Information Below Laptop -->
+          <div class="laptop-project-info">
+            <div class="laptop-meta-row">
+              <span class="laptop-proj-num">01</span>
+              <span class="laptop-meta-divider">/</span>
+              <span class="laptop-proj-category">MOBILE APP DESIGN</span>
             </div>
 
+            <h3 class="laptop-proj-title">Mini Pharmacy App</h3>
+
+            <p class="laptop-proj-desc">
+              Designed a clean and modern pharmacy mobile application with intuitive prescription workflows and interactive Figma prototypes.
+            </p>
+
+            <div class="laptop-proj-action">
+              <button type="button" class="btn-explore-project" data-project="01" aria-label="Explore Mini Pharmacy App">
+                <span>EXPLORE PROJECT</span>
+                <span class="btn-proj-arrow">↗</span>
+              </button>
+            </div>
           </div>
-        </div>
+        </article>
+
+        <!-- PROJECT 02 (RIGHT) -->
+        <article class="laptop-project-card" data-project="02">
+          <!-- Laptop Mockup Display -->
+          <div class="laptop-mockup" data-project="02" tabindex="0" role="button" aria-label="Explore Food Delivery App Case Study">
+            <div class="laptop-screen-frame">
+              <div class="laptop-camera-dot"></div>
+              <div class="laptop-screen-display">
+                <img 
+                  src="assets/food.png" 
+                  alt="Food Delivery App UI Preview" 
+                  class="laptop-screen-img"
+                  loading="lazy"
+                >
+                <div class="laptop-screen-overlay">
+                  <span class="laptop-overlay-badge">
+                    <span>Explore Case Study</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-base">
+              <div class="laptop-base-notch"></div>
+            </div>
+          </div>
+
+          <!-- Project Meta & Information Below Laptop -->
+          <div class="laptop-project-info">
+            <div class="laptop-meta-row">
+              <span class="laptop-proj-num">02</span>
+              <span class="laptop-meta-divider">/</span>
+              <span class="laptop-proj-category">MOBILE APP DESIGN</span>
+            </div>
+
+            <h3 class="laptop-proj-title">Food Delivery App</h3>
+
+            <p class="laptop-proj-desc">
+              A modern and user-friendly food delivery mobile application focused on easy restaurant discovery, intuitive navigation and a smooth ordering experience.
+            </p>
+
+            <div class="laptop-proj-action">
+              <button type="button" class="btn-explore-project" data-project="02" aria-label="Explore Food Delivery App">
+                <span>EXPLORE PROJECT</span>
+                <span class="btn-proj-arrow">↗</span>
+              </button>
+            </div>
+          </div>
+        </article>
 
       </div>
 
-      <!-- MINIMALIST PROJECT SWITCHER BAR AT THE BOTTOM -->
-      <div class="stage-switcher-bar reveal-fade-up" style="--delay: 0.35s;">
-        
-        <button class="switcher-btn active" data-project="01" id="switch-btn-01" aria-label="Select Project 01: Mini Pharmacy App">
-          <span class="btn-num">01</span>
-          <span class="btn-title">Mini Pharmacy App</span>
-          <div class="btn-indicator"></div>
+      <!-- EXPLORE ALL PROJECTS PROMINENT CTA BUTTON -->
+      <div class="explore-all-cta-wrap">
+        <button type="button" class="btn-explore-all-projects" id="btn-explore-all-projects" aria-label="Explore All Projects">
+          <span>EXPLORE ALL PROJECTS</span>
+          <span class="btn-main-arrow">↗</span>
         </button>
-
-        <div class="switcher-divider">
-          <span class="divider-line"></span>
-        </div>
-
-        <button class="switcher-btn" data-project="02" id="switch-btn-02" aria-label="Select Project 02: Food Delivery App">
-          <span class="btn-num">02</span>
-          <span class="btn-title">Food Delivery App</span>
-          <div class="btn-indicator"></div>
-        </button>
-
-        <div class="switcher-divider">
-          <span class="divider-line"></span>
-        </div>
-
-        <button class="switcher-btn" data-project="03" id="switch-btn-03" aria-label="Select Project 03: Food App">
-          <span class="btn-num">03</span>
-          <span class="btn-title">Food App</span>
-          <div class="btn-indicator"></div>
-        </button>
-
-        <div class="switcher-divider">
-          <span class="divider-line"></span>
-        </div>
-
-        <button class="switcher-btn" data-project="04" id="switch-btn-04" aria-label="Select Project 04: Hospital Management System">
-          <span class="btn-num">04</span>
-          <span class="btn-title">Hospital Management System</span>
-          <div class="btn-indicator"></div>
-        </button>
-
       </div>
 
     </div>
   </section>
+
+
+  <!-- ==========================================================================
+       DEDICATED ALL PROJECTS FULL-SCREEN WORKSPACE OVERLAY
+       ========================================================================== -->
+  <div class="all-projects-overlay" id="all-projects-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="all-proj-title">
+    <div class="all-projects-backdrop" id="all-projects-backdrop"></div>
+    <div class="all-projects-panel" id="all-projects-panel">
+      
+      <!-- Top Sticky Navigation Bar -->
+      <header class="all-projects-nav">
+        <button type="button" class="all-projects-back-btn" id="all-projects-close-btn" aria-label="Back to Portfolio">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>BACK TO PORTFOLIO</span>
+        </button>
+        <div class="all-projects-nav-badge">
+          <span class="nav-sparkle">✦</span>
+          <span>PROJECT ARCHIVE</span>
+        </div>
+      </header>
+
+      <!-- Scrollable Projects Archive Body -->
+      <main class="all-projects-body" id="all-projects-body">
+        <div class="all-projects-intro">
+          <div class="archive-eyebrow">✦ ALL WORK ✦</div>
+          <h2 class="archive-heading" id="all-proj-title">My Projects</h2>
+          <p class="archive-subtitle">All the work in one place. Explore case studies, design systems and interactive prototypes.</p>
+        </div>
+
+        <!-- 2-Column Grid on Desktop, 1-Column on Mobile -->
+        <div class="all-projects-grid" id="all-projects-grid">
+          <!-- Dynamically populated from projectsData -->
+        </div>
+
+        <!-- Bottom Return Button -->
+        <div class="all-projects-bottom-action">
+          <button type="button" class="all-projects-bottom-back-btn" id="all-projects-bottom-close-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>BACK TO PORTFOLIO</span>
+          </button>
+        </div>
+      </main>
+
+    </div>
+  </div>
 
 
   <!-- ==========================================================================
