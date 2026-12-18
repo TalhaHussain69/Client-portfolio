@@ -179,8 +179,10 @@ selected work.
 
 Example projects include:
 
--   Mini Pharmacy App
--   Food Delivery App
+-   Care Clinic
+-   Hey Foodie
+-   TasteHaven
+-   Ali Baba
 -   Food App
 -   Hospital Management System
 

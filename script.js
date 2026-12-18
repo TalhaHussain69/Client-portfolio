@@ -727,57 +727,117 @@ if (aboutImgWrap && profileReveal) {
       id: "01",
       number: "01",
       featured: true,
-      title: "Mini Pharmacy App",
-      category: "Mobile App Design",
-      shortDescription: "Designed a clean and modern pharmacy mobile application with intuitive prescription workflows and interactive Figma prototypes.",
-      image: "assets/clinic.png",
-      alt: "Mini Pharmacy App UI Preview",
-      tags: ["Figma", "UI Design", "Prototyping"],
+      title: "Care Clinic",
+      category: "Healthcare Website Design",
+      shortDescription: "A healthcare website design built around trust, clarity and easy appointment booking.",
+      image: "assets/careclinic_cover.jpg",
+      heroImage: "assets/careclinic_full.jpg",
+      fit: true,
+      alt: "Care Clinic website UI preview",
+      tags: ["UI Design", "Healthcare", "Website"],
       numberTag: "01 / CASE STUDY",
-      overview: "Designed a clean and modern pharmacy mobile application in Figma. Created wireframes, high-fidelity screens, and interactive prototypes. Used Auto Layout, reusable components, and consistent design patterns.",
+      overview: "Care Clinic is a healthcare website designed around trust, clarity and easy booking. It presents medical services, specialist doctors and the reasons patients trust the clinic, with a Book Appointment action up front.",
       role: "UI/UX Designer",
       tools: "Figma",
-      type: "Mobile App Design",
-      focus: "User-friendly interface and seamless experience",
-      story1Title: "01 — Wireframes",
-      story1Desc: "Initial wireframing and user experience layout mapping for rapid iteration.",
-      story1Img: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=1000&q=80",
-      story2Title: "02 — High-Fidelity UI",
-      story2Desc: "Crafting pixel-perfect visual components, color palettes, and typography tokens.",
-      story2Img: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80",
-      story3Title: "03 — Interactive Prototype",
-      story3Desc: "Connecting interactive flows, micro-interactions, and smart animation transitions.",
-      story3Img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80"
+      type: "Website Design",
+      focus: "Trust, clarity & easy booking",
+      story1Title: "01 — Home & Trust Statistics",
+      story1Desc: "A clear hero with Book Appointment and Our Services actions, followed by experience, support, doctors and patient statistics.",
+      story1Img: "assets/careclinic_1.jpg",
+      story2Title: "02 — Meet Our Specialists",
+      story2Desc: "Doctor cards showing each specialist's name, department and a View Profile action.",
+      story2Img: "assets/careclinic_2.jpg",
+      story3Title: "03 — Medical Services",
+      story3Desc: "Service cards for Laboratory, Cardiology, General Medicine and Pediatrics.",
+      story3Img: "assets/careclinic_3.jpg"
     },
     {
       id: "02",
       number: "02",
       featured: true,
-      title: "Food Delivery App",
+      title: "Hey Foodie",
       category: "Mobile App Design",
-      shortDescription: "A modern and user-friendly food delivery mobile application focused on easy restaurant discovery, intuitive navigation and a smooth ordering experience.",
-      image: "assets/food.png",
-      alt: "Food Delivery App UI Preview",
-      tags: ["UI Design", "Mobile App", "Figma"],
+      shortDescription: "A concept food delivery app for customers and restaurants, covering search, ordering and restaurant management.",
+      image: "assets/heyfoodie_cover.jpg",
+      heroImage: "assets/heyfoodie_full.jpg",
+      fit: true,
+      alt: "Hey Foodie app screens",
+      tags: ["UI/UX", "Mobile App", "Figma"],
       numberTag: "02 / CASE STUDY",
-      overview: "Designed a modern and user-friendly food delivery mobile application focused on easy restaurant discovery, intuitive navigation and a smooth ordering experience.",
+      overview: "Hey Foodie is a concept food delivery app for customers and restaurants. Customers can search dishes, explore categories and open restaurants, manage their cart and place orders, while restaurants can follow order requests and reviews.",
       role: "UI/UX Designer",
       tools: "Figma",
-      type: "Mobile App Design",
-      focus: "Restaurant discovery, food ordering & intuitive navigation",
-      story1Title: "01 — Restaurant & Food Discovery",
-      story1Desc: "Mapping user journeys for fast food discovery, category browsing, and local restaurant search.",
-      story1Img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1000&q=80",
-      story2Title: "02 — Mobile UI & Ordering Flow",
-      story2Desc: "Designing intuitive menu layouts, custom dish selections, and streamlined order checkout screens.",
-      story2Img: "https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=1000&q=80",
-      story3Title: "03 — Interactive Prototype",
-      story3Desc: "Prototyping fluid cart additions, real-time delivery tracking screens, and smooth transitions.",
-      story3Img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1000&q=80"
+      type: "Concept Mobile App",
+      focus: "Food ordering for customers & restaurants",
+      story1Title: "01 — Search & Restaurant Details",
+      story1Desc: "Recent keywords, suggested restaurants and a detail page with menu categories, rating and delivery time.",
+      story1Img: "assets/heyfoodie_1.jpg",
+      story2Title: "02 — Customer Home",
+      story2Desc: "Dish search, food categories with starting prices and open restaurants in one view.",
+      story2Img: "assets/heyfoodie_2.jpg",
+      story3Title: "03 — Checkout & Restaurant Side",
+      story3Desc: "Quantity controls, delivery address and Place Order, plus order requests and reviews for restaurants.",
+      story3Img: "assets/heyfoodie_3.jpg"
     },
     {
       id: "03",
       number: "03",
+      featured: true,
+      title: "TasteHaven",
+      category: "Restaurant Website Design",
+      shortDescription: "A dark, premium restaurant website that helps diners explore the menu, discover events and book a table.",
+      image: "assets/tastehaven_cover.jpg",
+      heroImage: "assets/tastehaven_full.jpg",
+      fit: true,
+      alt: "TasteHaven restaurant website preview",
+      tags: ["UI/UX", "Website", "Figma"],
+      numberTag: "03 / CASE STUDY",
+      overview: "TasteHaven is a dark, premium and appetite-driven website experience that helps diners explore the menu, discover events and book a table in a few taps. Pages: Home, Menu, About, Events and Reservation.",
+      role: "UI/UX Designer",
+      tools: "Figma",
+      type: "Responsive Website",
+      focus: "Menu discovery, events & table reservation",
+      story1Title: "01 — Navigation & Welcome",
+      story1Desc: "A simple navigation bar and a bold serif headline that introduces the restaurant.",
+      story1Img: "assets/tastehaven_1.jpg",
+      story2Title: "02 — Appetite-Driven Hero",
+      story2Desc: "Rich food imagery on a dark background with warm gold accents.",
+      story2Img: "assets/tastehaven_2.jpg",
+      story3Title: "03 — Reservation & Highlights",
+      story3Desc: "A clear Reservation button and a highlights strip: fresh ingredients, expert chefs, fast delivery and more.",
+      story3Img: "assets/tastehaven_3.jpg"
+    },
+    {
+      id: "04",
+      number: "04",
+      featured: true,
+      title: "Ali Baba",
+      category: "Android App Design",
+      shortDescription: "A concept Android app for quick delivery of fresh fruits and vegetables.",
+      image: "assets/alibaba_cover.jpg",
+      heroImage: "assets/alibaba_full.jpg",
+      fit: true,
+      alt: "Ali Baba fruit and vegetable app screens",
+      tags: ["UI/UX", "Android App", "Grocery"],
+      numberTag: "04 / CASE STUDY",
+      overview: "Ali Baba is a concept Android app for a quick-delivery shop selling fresh fruits and vegetables. Users can browse offers and categories, view product details and prices per kg, and add items to the cart.",
+      role: "UI/UX Designer",
+      tools: "Figma",
+      type: "Concept Android App",
+      focus: "Quick delivery of fresh produce",
+      story1Title: "01 — Welcome Screen",
+      story1Desc: "Brand introduction with fresh produce and a short promise of fast, trusted delivery.",
+      story1Img: "assets/alibaba_1.jpg",
+      story2Title: "02 — Home & Categories",
+      story2Desc: "Search, an exclusive offer banner, category filters and product cards with quick add.",
+      story2Img: "assets/alibaba_2.jpg",
+      story3Title: "03 — Product Details",
+      story3Desc: "Quantity in kg, ratings, price and description with Add to Cart and Buy Now.",
+      story3Img: "assets/alibaba_3.jpg"
+    },
+    {
+      id: "05",
+      number: "05",
       featured: false,
       title: "Food App (Desidine)",
       category: "Mobile App Design",
@@ -785,7 +845,7 @@ if (aboutImgWrap && profileReveal) {
       image: "assets/food_app.jpg",
       alt: "Food App (Desidine) UI Preview",
       tags: ["UI Design", "Mobile App", "Figma"],
-      numberTag: "03 / CASE STUDY",
+      numberTag: "05 / CASE STUDY",
       overview: "Designed a modern and user-friendly food ordering mobile application with a clean interface and a smooth browsing experience. Created seamless restaurant search, intuitive meal selection, and streamlined ordering flows in Figma.",
       role: "UI/UX Designer",
       tools: "Figma",
@@ -802,8 +862,8 @@ if (aboutImgWrap && profileReveal) {
       story3Img: "https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=1000&q=80"
     },
     {
-      id: "04",
-      number: "04",
+      id: "06",
+      number: "06",
       featured: false,
       title: "Hospital Management System App",
       category: "Healthcare App Design",
@@ -811,7 +871,7 @@ if (aboutImgWrap && profileReveal) {
       image: "assets/hospital_app.jpg",
       alt: "Hospital Management System App UI Preview",
       tags: ["UI Design", "Healthcare", "Figma"],
-      numberTag: "04 / CASE STUDY",
+      numberTag: "06 / CASE STUDY",
       overview: "Designed a clean and organized hospital management application focused on simplifying healthcare workflows and providing an intuitive experience for patients and staff. Included appointment scheduling, patient records, and real-time medical dashboards.",
       role: "UI/UX Designer",
       tools: "Figma",
@@ -838,7 +898,6 @@ if (aboutImgWrap && profileReveal) {
 
     let featuredList = projectsData.filter(p => p.featured);
     if (featuredList.length === 0) featuredList = projectsData.slice(0, 2);
-    else if (featuredList.length > 2) featuredList = featuredList.slice(0, 2);
 
     container.innerHTML = featuredList.map((project, idx) => {
       const numStr = String(idx + 1).padStart(2, '0');
@@ -1113,7 +1172,7 @@ if (aboutImgWrap && profileReveal) {
     if (csTitle) csTitle.textContent = data.title;
     if (csCategory) csCategory.textContent = data.category;
     if (csHeroImg) {
-      csHeroImg.src = data.image;
+      csHeroImg.src = data.heroImage || data.image;
       csHeroImg.alt = `${data.title} Mockup`;
     }
     if (csOverviewText) csOverviewText.textContent = data.overview || data.shortDescription;
@@ -1122,17 +1181,22 @@ if (aboutImgWrap && profileReveal) {
     if (csMetaType) csMetaType.textContent = data.type || data.category;
     if (csMetaFocus) csMetaFocus.textContent = data.focus || "User-friendly interface and intuitive experience";
 
-    if (csStory1Title) csStory1Title.textContent = data.story1Title || "01 — Research & Wireframes";
+    if (csStory1Title) csStory1Title.textContent = (data.story1Title || "01 — Research & Wireframes").replace(/^\d+\s*—\s*/, '');
     if (csStory1Desc) csStory1Desc.textContent = data.story1Desc || "";
     if (csStory1Img) csStory1Img.src = data.story1Img || data.image;
 
-    if (csStory2Title) csStory2Title.textContent = data.story2Title || "02 — High-Fidelity UI";
+    if (csStory2Title) csStory2Title.textContent = (data.story2Title || "02 — High-Fidelity UI").replace(/^\d+\s*—\s*/, '');
     if (csStory2Desc) csStory2Desc.textContent = data.story2Desc || "";
     if (csStory2Img) csStory2Img.src = data.story2Img || data.image;
 
-    if (csStory3Title) csStory3Title.textContent = data.story3Title || "03 — Interactive Prototype";
+    if (csStory3Title) csStory3Title.textContent = (data.story3Title || "03 — Interactive Prototype").replace(/^\d+\s*—\s*/, '');
     if (csStory3Desc) csStory3Desc.textContent = data.story3Desc || "";
     if (csStory3Img) csStory3Img.src = data.story3Img || data.image;
+
+    // Show full screenshots (no cropping) where the project asks for it
+    [csStory1Img, csStory2Img, csStory3Img].forEach(img => {
+      if (img) img.style.objectFit = data.fit ? 'contain' : '';
+    });
 
     // Save scroll position
     savedCaseStudyScrollY = window.pageYOffset || document.documentElement.scrollTop;
@@ -1290,6 +1354,19 @@ if (aboutImgWrap && profileReveal) {
   const darkFooterSection = document.getElementById('footer');
   const footerSigText = document.getElementById('footer-sig-text');
   const backToTopBtn = document.getElementById('back-to-top');
+
+  // Floating Back to Top: drops in from the top after the hero starts scrolling away
+  if (backToTopBtn) {
+    const toggleBackToTop = () => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      // While an overlay locks the page, keep the current state
+      backToTopBtn.classList.toggle('show', y > 300);
+      backToTopBtn.style.setProperty('--progress', max > 0 ? Math.min(y / max, 1) : 0);
+    };
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    toggleBackToTop();
+  }
 
   // Back to Top Button Click Handler
   if (backToTopBtn) {

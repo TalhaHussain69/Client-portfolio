@@ -654,28 +654,55 @@ ul {
   border-color: var(--text-main) transparent;
 }
 
-.social-icon-btn:hover {
-  transform: translateY(-4px);
-  color: var(--white);
-  box-shadow: 0 8px 20px rgba(15, 157, 168, 0.25);
+/* Hover: brand color fills the circle from the center, no lift */
+.social-icon-btn {
+  isolation: isolate;
+  --brand: var(--primary-teal);
 }
 
-.social-icon-btn[aria-label="LinkedIn"]:hover {
-  background: #0A66C2;
-  border-color: #0A66C2;
-  box-shadow: 0 8px 20px rgba(10, 102, 194, 0.35);
+.social-icon-btn::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 50%;
+  background: var(--brand);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
 }
 
-.social-icon-btn[aria-label="Instagram"]:hover {
-  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-  border-color: #dc2743;
-  box-shadow: 0 8px 20px rgba(220, 39, 67, 0.35);
+.social-icon-btn i {
+  transition: transform 0.3s ease;
 }
 
-.social-icon-btn[aria-label="Email"]:hover {
-  background: var(--primary-teal);
-  border-color: var(--primary-teal);
-  box-shadow: var(--shadow-teal-glow);
+.social-icon-btn[aria-label="LinkedIn"] { --brand: #0A66C2; }
+.social-icon-btn[aria-label="Instagram"] { --brand: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+.social-icon-btn[aria-label="Behance"] { --brand: #1769FF; }
+
+.social-section .social-icons .social-icon-btn:hover,
+.social-section .social-icons .social-icon-btn:focus-visible {
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 3px 8px rgba(16, 42, 53, 0.12);
+}
+
+.social-icon-btn:hover::before,
+.social-icon-btn:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.social-icon-btn:hover i,
+.social-icon-btn:focus-visible i {
+  transform: scale(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-icon-btn::before,
+  .social-icon-btn i {
+    transition: none;
+  }
 }
 
 .social-icon-btn:hover .tooltip {
@@ -4353,6 +4380,14 @@ html.dark-mode .all-projects-bottom-back-btn:hover {
   box-shadow: 0 4px 15px rgba(10, 102, 194, 0.4);
 }
 
+.social-behance:hover {
+  background: #1769FF;
+  color: #FFFFFF;
+  border-color: transparent;
+  transform: translateY(-2px) scale(1.1);
+  box-shadow: 0 4px 15px rgba(23, 105, 255, 0.4);
+}
+
 /* Thin Divider Line */
 .sig-divider-line {
   width: 100%;
@@ -7340,4 +7375,59 @@ canvas {
     .studio-cta-link {
         padding: 1.2rem 0.95rem;
     }
+}
+/* ==========================================================================
+   CASE STUDY STORY CARDS — ALIGNMENT
+   ========================================================================== */
+.cs-story-grid { align-items: stretch; }
+.cs-story-block { display: flex; flex-direction: column; }
+.cs-story-block .story-header { align-items: center; min-height: 3.25rem; }
+.cs-story-block .story-heading { margin: 0; line-height: 1.3; font-size: 1.1rem; text-wrap: balance; }
+.cs-story-block .story-desc { margin-bottom: 1rem; }
+.cs-story-block .story-visual-box { margin-top: auto; height: auto; aspect-ratio: 4 / 3; flex-shrink: 0; }
+.cs-story-block .story-img { display: block; transform: none; }
+.cs-story-block .story-visual-box:hover .story-img { transform: scale(1.03); }
+
+/* ==========================================================================
+   FLOATING BACK TO TOP
+   ========================================================================== */
+.to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary-teal);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 900;
+  box-shadow: 0 4px 12px rgba(16, 42, 53, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(-100vh + 72px));
+  transition: transform 0.8s cubic-bezier(0.3, 1.2, 0.5, 1), opacity 0.3s ease, visibility 0.8s;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.to-top svg { grid-area: 1 / 1; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.to-top-ring { width: 40px; height: 40px; transform: rotate(-90deg); }
+.to-top-ring circle {
+  stroke: #FFFFFF;
+  stroke-width: 2.5;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--progress, 0) * 100);
+}
+.to-top-arrow { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.4; transition: transform 0.25s ease; }
+.to-top:hover .to-top-arrow,
+.to-top:focus-visible .to-top-arrow { transform: translateY(-3px); }
+.to-top:focus-visible { outline: 2px solid var(--primary-teal); outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .to-top { bottom: 16px; right: 14px; width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .to-top, .to-top-arrow { transition: none; }
 }
